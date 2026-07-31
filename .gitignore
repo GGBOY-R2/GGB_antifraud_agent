@@ -1,0 +1,49 @@
+# ==========================================
+# 1. 绝对保密：环境变量与密钥文件（防止泄露）
+# ==========================================
+.env
+.env*
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+*.pem
+*.key
+
+# ==========================================
+# 2. 前端 / Node.js 依赖与打包产物
+# ==========================================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Next.js 编译构建缓存与导出
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# ==========================================
+# 3. 后端 / Python 临时文件与虚拟环境
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+env/
+
+# ==========================================
+# 4. 系统与 IDE 杂项文件
+# ==========================================
+.DS_Store
+.DS_Store?
+ehthumbs.db
+Thumbs.db
+.vscode/
+.idea/

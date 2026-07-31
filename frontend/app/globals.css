@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 40% 98%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+}
+
+/* ---------- 绿灯 Pulse 呼吸灯 ---------- */
+.pulse-dot {
+  position: relative;
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: #22c55e;
+}
+.pulse-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: #22c55e;
+  animation: pulse-ring 1.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+@keyframes pulse-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(3);
+    opacity: 0;
+  }
+}
+
+/* ---------- AI 思考中打字点动画 ---------- */
+.typing-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background-color: hsl(var(--muted-foreground));
+  animation: typing-bounce 1.2s infinite ease-in-out;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* ---------- Markdown 渲染样式（AI 气泡内部） ---------- */
+.markdown-body {
+  @apply text-sm leading-7;
+}
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4 {
+  @apply font-semibold mt-4 mb-2 first:mt-0;
+}
+.markdown-body h1 {
+  @apply text-lg;
+}
+.markdown-body h2 {
+  @apply text-base;
+}
+.markdown-body h3 {
+  @apply text-sm;
+}
+.markdown-body p {
+  @apply my-2 first:mt-0 last:mb-0;
+}
+.markdown-body strong {
+  @apply font-semibold text-foreground;
+}
+.markdown-body ul {
+  @apply list-disc pl-5 my-2 space-y-1;
+}
+.markdown-body ol {
+  @apply list-decimal pl-5 my-2 space-y-1;
+}
+.markdown-body blockquote {
+  @apply my-3 rounded-md border-l-4 border-primary/60 bg-primary/5 px-4 py-2 text-muted-foreground;
+}
+.markdown-body code {
+  @apply rounded bg-muted px-1.5 py-0.5 text-xs font-mono;
+}
+.markdown-body pre {
+  @apply my-3 overflow-x-auto rounded-md bg-muted p-3;
+}
+.markdown-body pre code {
+  @apply bg-transparent p-0;
+}
+.markdown-body hr {
+  @apply my-4 border-border;
+}
+.markdown-body a {
+  @apply text-primary underline underline-offset-2;
+}
+.markdown-body table {
+  @apply my-3 w-full border-collapse text-xs;
+}
+.markdown-body th,
+.markdown-body td {
+  @apply border border-border px-2 py-1.5 text-left;
+}
+.markdown-body th {
+  @apply bg-muted font-medium;
+}

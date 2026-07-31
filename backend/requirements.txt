@@ -1,0 +1,6 @@
+# 反诈智能体后端依赖
+fastapi          # Web 框架（提供 HTTP API）
+uvicorn          # ASGI 服务器（启动 FastAPI）
+requests         # 远程抓取反诈文章 / 调用大模型接口
+chromadb         # 本地向量知识库（清洗入库 + RAG 检索）
+python-dotenv    # 自动加载 .env 环境变量
